@@ -1,8 +1,7 @@
 name: domain_price
 description: >-
-  Calculate an estimated price for domain name.
-  Appraising all top and some second-level domains.
-repository: https://github.com/signmotion/domain_price
+  Estimate domain registration prices in euro from a bundled table covering top-level and some second-level endings, with support for custom price tables.
+repository: https://github.com/syrokomskyi/domain_price
 topics:
   - domain
   - price

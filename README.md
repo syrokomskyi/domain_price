@@ -1,31 +1,43 @@
-# Domain Price
+[warpgogol®](https://warpgogol.com) · open engineering
 
-![SDK version](https://badgen.net/pub/sdk-version/domain_price?style=for-the-badge)
-![Supported platforms](https://badgen.net/pub/flutter-platform/domain_price?style=for-the-badge)
-![Supported SDKs](https://badgen.net/pub/dart-platform/domain_price?style=for-the-badge)
+Estimate domain registration prices in euro from a bundled table covering top-level and some second-level endings, with support for custom price tables.
 
-![Cover - Domain Price](https://raw.githubusercontent.com/syrokomskyi/domain_price/master/images/cover.webp)
 
-[![GitHub License](https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
-[![Pub Package](https://img.shields.io/pub/v/domain_price.svg?logo=dart&logoColor=00b9fc&color=blue&style=for-the-badge)](https://pub.dartlang.org/packages/domain_price)
-[![Code Size](https://img.shields.io/github/languages/code-size/syrokomskyi/domain_price?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/domain_price)
-[![Publisher](https://img.shields.io/pub/publisher/domain_price?style=for-the-badge)](https://pub.dev/publishers/syrokomskyi.com)
+[![Pub version](https://img.shields.io/pub/v/domain_price.svg)](https://pub.dev/packages/domain_price)
+[![CI](https://github.com/syrokomskyi/domain_price/actions/workflows/dart-ci.yml/badge.svg)](https://github.com/syrokomskyi/domain_price/actions/workflows/dart-ci.yml)
+[![Pub points](https://img.shields.io/pub/points/domain_price)](https://pub.dev/packages/domain_price/score)
 
-[![Build Status](https://img.shields.io/github/actions/workflow/status/syrokomskyi/domain_price/dart-ci.yml?logo=github-actions&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/domain_price/actions)
-[![Pull Requests](https://img.shields.io/github/issues-pr/syrokomskyi/domain_price?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/domain_price/pulls)
-[![Issues](https://img.shields.io/github/issues/syrokomskyi/domain_price?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/domain_price/issues)
-[![Pub Score](https://img.shields.io/pub/points/domain_price?logo=dart&logoColor=00b9fc&style=for-the-badge)](https://pub.dev/packages/domain_price/score)
+[pub.dev](https://pub.dev/packages/domain_price) | [API reference](https://pub.dev/documentation/domain_price/latest/) | [Repository](https://github.com/syrokomskyi/domain_price) | [License](https://github.com/syrokomskyi/domain_price/blob/master/LICENSE)
 
-The easy-to-use and [well-tested](https://github.com/syrokomskyi/domain_price/tree/master/test) package for appraising all top and some second-level domains.
-Feel free to use it in your awesome project.
+## Quick start
 
-[![CodeFactor](https://codefactor.io/repository/github/syrokomskyi/domain_price/badge?style=for-the-badge)](https://codefactor.io/repository/github/syrokomskyi/domain_price)
+### AI-agent-assisted use
 
-Share some ❤️ and star repo to support the [Domain Price](https://github.com/syrokomskyi/domain_price).
+Copy one of these prompts into your coding agent. Each prompt is a single line in the source; the page wraps it visually, and copying still yields the complete prompt.
 
-_If you write an article about **DomainPrice** or any of [these](https://pub.dev/packages?q=publisher%3Asyrokomskyi.com&sort=updated) packages, let me know and I'll post the URL of the article in the **README**_ 🤝
+**Integrate the package into your project:**
 
-## 🚀 Usage
+> Add the Dart package `domain_price` to this project. Use `package:domain_price/domain_price.dart` and the package's price table API instead of handwritten price lookup logic. Create a minimal working example and make any required `pubspec.yaml` changes.
+
+**Compare registration prices for candidate domains:**
+
+> Estimate registration prices for a list of candidate domain names with `domain_price` in a Dart application. Look up each domain in the bundled euro price table, print the candidates sorted by price with unknown endings marked, and make any required project changes.
+
+### Deterministic setup
+
+Install the package:
+
+```sh
+dart pub add domain_price
+```
+
+Import it:
+
+```dart
+import 'package:domain_price/domain_price.dart';
+```
+
+Estimate the price of a domain ending:
 
 ```dart
 const dp = DomainPrice('mykid.academy');
@@ -36,54 +48,82 @@ print('Price for `${dp.domain}` is ${dp.endingPriceEuro} euro.');
 Price for `mykid.academy` is 29 euro.
 ```
 
-## 📚 Sources
+## Capability map
 
-- <https://domains.google.com> -> <https://docs.google.com/spreadsheets/d/12v_r3ntwXvEAPXaWXm57Po_h8JmXnwx5vuzXeMSl7CM>
+| Member | Kind | Description |
+| --- | --- | --- |
+| `DomainPrice` | class | Binds a full domain name to a price table and estimates its registration price. |
+| `endingPriceEuro` | getter | Price in euro for the domain's ending, or `-1` when the ending is missing from the table. |
+| `endingsPriceEuro` | constant map | The bundled per-ending euro prices, covering top-level and some second-level endings. |
+| `DomainPrice` constructor parameter `endingsPriceEuro` | parameter | Injects a custom price table, replacing the bundled one. |
 
-## ✨ What's New
+## Usage
 
-Look at [changelog](https://pub.dev/packages/domain_price/changelog).
+The examples assume the import:
 
-## 👋 Welcome
+```dart
+import 'package:domain_price/domain_price.dart';
+```
 
-If you encounter any problems, feel free to [open an issue](https://github.com/syrokomskyi/domain_price/issues). If you feel the package is missing a feature, please [raise a ticket](https://github.com/syrokomskyi/domain_price/issues) on Github and I'll look into it. Requests and suggestions are warmly welcome. Danke!
+### Price one domain
 
-Contributions are what make the open-source community such a great place to learn, create, take a new skills, and be inspired.
+```dart
+const dp = DomainPrice('mykid.academy');
+print('Price for `${dp.domain}` is ${dp.endingPriceEuro} euro.');
+```
 
-If this is your first contribution, I'll leave you with some of the best links I've found: they will help you get started or/and become even more efficient.
+```text
+Price for `mykid.academy` is 29 euro.
+```
 
-- [Guide to Making a First Contribution](https://github.com/firstcontributions/first-contributions). You will find the guide in your native language.
-- [How to Contribute to Open Source](https://opensource.guide/how-to-contribute). Longread for deep diving for first-timers and for veterans.
-- [Summer Guide from Google](https://youtu.be/qGTQ7dEZXZc).
-- [CodeTriangle](https://codetriage.com). Free community tools for contributing to Open Source projects.
+The match runs on the domain ending, so second-level endings such as `co.uk` price differently from their parent when both are in the table. An ending missing from the table prices to `-1`.
 
-The package **DomainPrice** is open-source, stable and well-tested. Development happens on
-[GitHub](https://github.com/syrokomskyi/domain_price). Feel free to report issues
-or create a pull-request there.
+### Custom price tables
 
-General questions are best asked on
-[StackOverflow](https://stackoverflow.com/questions/tagged/domain_price).
+```dart
+final mine = DomainPrice('mykid.academy', endingsPriceEuro: {'academy': 19});
+print(mine.endingPriceEuro);
+```
 
-And here is a curated list of how you can help:
+```text
+19
+```
 
-- Documenting the undocumented. Whenever you come across a class, property, or method within our codebase that you're familiar with and notice it lacks documentation, kindly spare a couple of minutes to jot down some helpful notes for your fellow developers.
-- Refining the code. While I'm aware it's primarily my responsibility to refactor the code, I wholeheartedly welcome any contributions you're willing to make in this area. Your insights and improvements are appreciated!
-- Constructive code reviews. Should you discover a more efficient approach to achieve something, I'm all ears. Your suggestions for enhancement are invaluable.
-- Sharing your examples. If you've experimented with our use cases or have crafted some examples of your own, feel free to add them to the `example` directory. Your practical insights can enrich our resource pool.
-- Fix typos/grammar mistakes.
-- Report bugs and scenarios that are difficult to implement.
-- Implement new features by making a pull-request.
+Pass your own `endingsPriceEuro` map when you track a registrar with different pricing. The bundled table originates from the maintainer's [price spreadsheet](https://docs.google.com/spreadsheets/d/12v_r3ntwXvEAPXaWXm57Po_h8JmXnwx5vuzXeMSl7CM), compiled from public registrar price lists.
 
-## ✅ TODO (perhaps)
+Use the capability map for the complete API surface. Generated API documentation gives member-level signatures.
 
-Once you start using the **DomainPrice**, it will become easy to choose the functionality to contribute. But if you already get everything you need from this package but have some free time, let me write here what I have planned:
+## Platform notes and limitations
 
-- Example with own price table.
+The package is pure Dart, offline, and runs wherever the Dart SDK runs.
 
-It's just a habit of mine: writing down ideas that come to mind while working on a project. I confess that I rarely return to these notes. But now, hopefully, even if you don't have an idea yet, the above notes will help you choose the suitable "feature" and become a contributor to the open-source community.
+Prices are a static snapshot in euro compiled from public registrar price lists. Registrar pricing changes constantly and varies by registrar, promotions, renewal year, and currency; treat the estimate as orientation, not a quote. Endings missing from the table price to `-1`, which callers must handle.
 
-Ready [for 🪙](https://webduet.de "The Modern Planet-Scale Site for Your Ambitions")
+## Verification
 
-Created [with ❤️](https://syrokomskyi.com "Andrii Syrokomskyi")
+CI runs on Dart stable on Ubuntu. The workflow checks formatting, runs static analysis, and executes unit tests.
+
+See [Dart CI](https://github.com/syrokomskyi/domain_price/actions/workflows/dart-ci.yml) and the [test suite](https://github.com/syrokomskyi/domain_price/tree/master/test).
+
+## Contributing
+
+Read [CONTRIBUTING.md](https://github.com/syrokomskyi/domain_price/blob/master/CONTRIBUTING.md) before opening a pull request. Use [GitHub issues](https://github.com/syrokomskyi/domain_price/issues) for bug reports and feature proposals.
+
+## Acknowledgements
+
+No additional acknowledgements are recorded for this package.
+
+## License and attribution
+
+This package is distributed under the [MIT License](https://github.com/syrokomskyi/domain_price/blob/master/LICENSE).
+
+Originally created by Andrii Syrokomskyi.
+Maintained by Warpgogol as part of Warpgogol Open Engineering.
 
 [![fresher](https://img.shields.io/badge/maintained%20using-fresher-darkgreen.svg?style=for-the-badge)](https://github.com/syrokomskyi/fresher "Keeps Projects Up to Date")
+
+**Small tools. Serious engineering.**
+
+Read the source. Run the tests. Decide for yourself.
+
+[warpgogol®](https://warpgogol.com) · open engineering
