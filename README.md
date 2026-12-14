@@ -96,7 +96,7 @@ print('Price for `${dp.domain}` is ${dp.endingPriceEuro} euro.');
 Price for `mykid.academy` is 29 euro.
 ```
 
-The match runs on the domain ending, so second-level endings such as `co.uk` price differently from their parent when both are in the table. An ending missing from the table prices to `-1`.
+The longest matching ending wins independent of table order, so second-level endings such as `co.uk` price differently from their parent when both are in the table. Lookup follows DNS case-insensitivity and accepts one trailing root dot (`mykid.COM.` prices like `mykid.com`). Table keys are lowercase ASCII endings; internationalized names must already be punycode-encoded. An ending missing from the table prices to `-1`.
 
 ### Custom price tables
 

@@ -1,5 +1,3 @@
-import 'package:collection/collection.dart';
-
 import 'endings_price_euro.dart' as default_price;
 import 'simple_types.dart';
 
@@ -16,11 +14,28 @@ class DomainPrice {
 
   /// Estimated price by instantiated ending.
   /// -1 when ending not found in [endingsPriceEuro].
+  ///
+  /// Lookup is DNS case-insensitive, accepts one trailing root dot, and chooses
+  /// the longest matching ending independent of table iteration order.
   int get endingPriceEuro {
-    final price = endingsPriceEuro.entries
-        .firstWhereOrNull((e) => domain.endsWith('.${e.key}'));
+    var canonicalDomain = domain.toLowerCase();
+    if (canonicalDomain.endsWith('.')) {
+      canonicalDomain =
+          canonicalDomain.substring(0, canonicalDomain.length - 1);
+    }
 
-    return price?.value ?? -1;
+    String? longestEnding;
+    var price = -1;
+    for (final e in endingsPriceEuro.entries) {
+      final ending = e.key.toLowerCase();
+      if (canonicalDomain.endsWith('.$ending') &&
+          (longestEnding == null || ending.length > longestEnding.length)) {
+        longestEnding = ending;
+        price = e.value;
+      }
+    }
+
+    return price;
   }
 
   @override

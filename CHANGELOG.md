@@ -3,6 +3,10 @@
 All notable changes to the project `DomainPrice` will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## Unreleased
+
+- Corrected ending lookup to use DNS case-insensitive, root-dot-canonicalized longest-suffix matching independent of price-table order. Removed the now-unused `collection` runtime dependency.
+
 ## 0.1.5
 
 - Provided a link to [webduet.de](https://webduet.de "The Modern Planet-Scale Site for Your Ambitions") into `README`.
